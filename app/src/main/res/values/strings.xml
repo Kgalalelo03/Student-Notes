@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">Student Notes</string>
+    
+    <!-- Splash Screen -->
+    <string name="splash_loading">Loading...</string>
+    
+    <!-- User Selection -->
+    <string name="select_user_type">Select User Type</string>
+    <string name="student">Student</string>
+    <string name="teacher">Teacher</string>
+    <string name="continue_as">Continue as</string>
+    
+    <!-- Student Screens -->
+    <string name="student_home">My Notes</string>
+    <string name="add_note">Add Note</string>
+    <string name="view_teachers">View Teachers</string>
+    <string name="note_title">Note Title</string>
+    <string name="note_content">Note Content</string>
+    <string name="add_photo">Add Photo</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="choose_from_gallery">Choose from Gallery</string>
+    <string name="save_note">Save Note</string>
+    <string name="my_notes">My Notes</string>
+    <string name="no_notes_found">No notes found</string>
+    <string name="mark_received">Mark: %1$s</string>
+    <string name="not_marked">Not marked yet</string>
+    
+    <!-- Teacher Screens -->
+    <string name="teacher_home">Student Notes</string>
+    <string name="mark_note">Mark Note</string>
+    <string name="enter_marks">Enter Marks</string>
+    <string name="submit_marks">Submit Marks</string>
+    <string name="student_roll_no">Roll No: %1$s</string>
+    <string name="no_student_notes">No student notes found</string>
+    
+    <!-- Teachers List -->
+    <string name="teachers_list">Teachers List</string>
+    <string name="loading_teachers">Loading teachers...</string>
+    <string name="failed_to_load_teachers">Failed to load teachers</string>
+    
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="view">View</string>
+    <string name="back">Back</string>
+    <string name="retry">Retry</string>
+    <string name="ok">OK</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    
+    <!-- Error Messages -->
+    <string name="error_generic">Something went wrong</string>
+    <string name="error_network">Network error. Please check your connection.</string>
+    <string name="error_camera_permission">Camera permission is required</string>
+    <string name="error_storage_permission">Storage permission is required</string>
+    <string name="error_empty_title">Please enter a note title</string>
+    <string name="error_empty_content">Please enter note content</string>
+    <string name="error_invalid_marks">Please enter valid marks (0-100)</string>
+    
+    <!-- Success Messages -->
+    <string name="note_saved_successfully">Note saved successfully</string>
+    <string name="note_deleted_successfully">Note deleted successfully</string>
+    <string name="marks_submitted_successfully">Marks submitted successfully</string>
+    
+    <!-- Permissions -->
+    <string name="permission_camera_rationale">Camera permission is needed to take photos for notes</string>
+    <string name="permission_storage_rationale">Storage permission is needed to save and access photos</string>
+    <string name="permission_denied_message">Permission denied. Please enable it from settings.</string>
+    
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_add_note">Add Note</string>
+    <string name="nav_teachers">Teachers</string>
+    <string name="nav_profile">Profile</string>
+    
+    <!-- Placeholder -->
+    <string name="enter_roll_number">Enter Roll Number</string>
+    <string name="roll_number">Roll Number</string>
+</resources>

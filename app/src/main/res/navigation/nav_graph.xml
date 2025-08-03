@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/userSelectionFragment">
+
+    <fragment
+        android:id="@+id/userSelectionFragment"
+        android:name="com.example.studentnotes.ui.login.UserSelectionFragment"
+        android:label="@string/select_user_type"
+        tools:layout="@layout/fragment_user_selection">
+        <action
+            android:id="@+id/action_userSelectionFragment_to_studentHomeFragment"
+            app:destination="@id/studentHomeFragment" />
+        <action
+            android:id="@+id/action_userSelectionFragment_to_teacherHomeFragment"
+            app:destination="@id/teacherHomeFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/studentHomeFragment"
+        android:name="com.example.studentnotes.ui.student.StudentHomeFragment"
+        android:label="@string/student_home"
+        tools:layout="@layout/fragment_student_home">
+        <action
+            android:id="@+id/action_studentHomeFragment_to_addNoteFragment"
+            app:destination="@id/addNoteFragment" />
+        <action
+            android:id="@+id/action_studentHomeFragment_to_teacherListFragment"
+            app:destination="@id/teacherListFragment" />
+        <action
+            android:id="@+id/action_studentHomeFragment_to_noteDetailFragment"
+            app:destination="@id/noteDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/teacherHomeFragment"
+        android:name="com.example.studentnotes.ui.teacher.TeacherHomeFragment"
+        android:label="@string/teacher_home"
+        tools:layout="@layout/fragment_teacher_home" />
+
+    <fragment
+        android:id="@+id/addNoteFragment"
+        android:name="com.example.studentnotes.ui.student.AddNoteFragment"
+        android:label="@string/add_note"
+        tools:layout="@layout/fragment_add_note" />
+
+    <fragment
+        android:id="@+id/noteDetailFragment"
+        android:name="com.example.studentnotes.ui.student.NoteDetailFragment"
+        android:label="Note Details"
+        tools:layout="@layout/fragment_note_detail">
+        <argument
+            android:name="note"
+            app:argType="com.example.studentnotes.data.model.Note" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/teacherListFragment"
+        android:name="com.example.studentnotes.ui.teacher.TeacherListFragment"
+        android:label="Teacher List"
+        tools:layout="@layout/fragment_teacher_list" />
+
+    <!-- Add destinations for student and teacher flows here -->
+
+</navigation>
