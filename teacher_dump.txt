@@ -1,0 +1,3 @@
+--------- beginning of main
+08-12 15:04:25.060 W/WindowOnBackDispatcher( 7552): OnBackInvokedCallback is not enabled for the application.
+08-12 15:04:25.060 W/WindowOnBackDispatcher( 7552): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.

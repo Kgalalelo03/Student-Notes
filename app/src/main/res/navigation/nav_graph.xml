@@ -10,11 +10,11 @@
         android:label="@string/select_user_type"
         tools:layout="@layout/fragment_user_selection">
         <action
-            android:id="@+id/action_userSelectionFragment_to_studentHomeFragment"
-            app:destination="@id/studentHomeFragment" />
+            android:id="@+id/action_userSelectionFragment_to_studentLoginFragment"
+            app:destination="@id/studentLoginFragment" />
         <action
-            android:id="@+id/action_userSelectionFragment_to_teacherHomeFragment"
-            app:destination="@id/teacherHomeFragment" />
+            android:id="@+id/action_userSelectionFragment_to_teacherLoginFragment"
+            app:destination="@id/teacherLoginFragment" />
     </fragment>
 
     <fragment
@@ -37,7 +37,31 @@
         android:id="@+id/teacherHomeFragment"
         android:name="com.example.studentnotes.ui.teacher.TeacherHomeFragment"
         android:label="@string/teacher_home"
-        tools:layout="@layout/fragment_teacher_home" />
+        tools:layout="@layout/fragment_teacher_home">
+        <action
+            android:id="@+id/action_teacherHomeFragment_to_noteDetailFragment"
+            app:destination="@id/noteDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/studentLoginFragment"
+        android:name="com.example.studentnotes.ui.login.StudentLoginFragment"
+        android:label="Student Login"
+        tools:layout="@layout/fragment_login_student">
+        <action
+            android:id="@+id/action_studentLoginFragment_to_studentHomeFragment"
+            app:destination="@id/studentHomeFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/teacherLoginFragment"
+        android:name="com.example.studentnotes.ui.login.TeacherLoginFragment"
+        android:label="Teacher Login"
+        tools:layout="@layout/fragment_login_teacher">
+        <action
+            android:id="@+id/action_teacherLoginFragment_to_teacherHomeFragment"
+            app:destination="@id/teacherHomeFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/addNoteFragment"

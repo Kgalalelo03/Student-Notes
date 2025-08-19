@@ -36,6 +36,12 @@
         android:layout_height="wrap_content"
         android:textColor="@android:color/holo_red_dark"
         android:visibility="gone"
-        android:layout_gravity="center_horizontal"/>
+        android:layout_gravity="center_horizontal"
+        android:padding="16dp"
+        android:background="@android:drawable/btn_default"
+        android:clickable="true"
+        android:focusable="true"
+        android:textSize="14sp"
+        android:gravity="center"/>
 
 </LinearLayout>

@@ -15,7 +15,8 @@ data class Note(
     val title: String,
     val content: String,
     val photoPath: String? = null,
-    val studentRollNo: String,
+    val studentId: Int,
+    val assignedTeacherId: Int,
     val mark: Int? = null
 ) : Parcelable {
     // Room will use this to check instance equality
@@ -29,7 +30,8 @@ data class Note(
         if (title != other.title) return false
         if (content != other.content) return false
         if (photoPath != other.photoPath) return false
-        if (studentRollNo != other.studentRollNo) return false
+        if (studentId != other.studentId) return false
+        if (assignedTeacherId != other.assignedTeacherId) return false
         if (mark != other.mark) return false
         
         return true
@@ -40,7 +42,8 @@ data class Note(
         result = 31 * result + title.hashCode()
         result = 31 * result + content.hashCode()
         result = 31 * result + (photoPath?.hashCode() ?: 0)
-        result = 31 * result + studentRollNo.hashCode()
+        result = 31 * result + studentId
+        result = 31 * result + assignedTeacherId
         result = 31 * result + (mark ?: 0)
         return result
     }

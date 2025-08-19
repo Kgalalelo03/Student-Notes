@@ -13,6 +13,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.studentnotes.data.model.Note
 import com.example.studentnotes.databinding.FragmentTeacherHomeBinding
 import dagger.hilt.android.AndroidEntryPoint
+import androidx.navigation.fragment.findNavController
+import androidx.lifecycle.lifecycleScope
+import com.example.studentnotes.data.local.AppDatabase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @AndroidEntryPoint
 class TeacherHomeFragment : Fragment() {
@@ -20,6 +26,7 @@ class TeacherHomeFragment : Fragment() {
     private val binding get() = _binding!!
     private val viewModel: TeacherNotesViewModel by viewModels()
     private var noteAdapter: TeacherNoteAdapter? = null
+    private var teacherId: Int = 1
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -30,13 +37,23 @@ class TeacherHomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setupRecyclerView()
-        observeNotes()
+        
+        // Check if user is logged in as teacher
+        val prefs = requireContext().getSharedPreferences("student_notes_prefs", android.content.Context.MODE_PRIVATE)
+        val role = prefs.getString("auth_role", null)
+        if (role != "teacher") {
+            findNavController().navigate(com.example.studentnotes.R.id.userSelectionFragment)
+            return
+        }
+        
+        resolveLoggedInTeacherAndObserve()
     }
 
     private fun setupRecyclerView() {
         noteAdapter = TeacherNoteAdapter(emptyList()) { note ->
-            showMarkDialog(note)
+            val action = com.example.studentnotes.R.id.action_teacherHomeFragment_to_noteDetailFragment
+            val bundle = androidx.core.os.bundleOf("note" to note)
+            findNavController().navigate(action, bundle)
         }
         binding.rvTeacherNotes.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -45,11 +62,35 @@ class TeacherHomeFragment : Fragment() {
     }
 
     private fun observeNotes() {
-        viewModel.getAllNotes().observe(viewLifecycleOwner) { notes ->
+        viewModel.getNotesByTeacher(teacherId).observe(viewLifecycleOwner) { notes ->
             noteAdapter = TeacherNoteAdapter(notes) { note ->
-                showMarkDialog(note)
+                val action = com.example.studentnotes.R.id.action_teacherHomeFragment_to_noteDetailFragment
+                val bundle = androidx.core.os.bundleOf("note" to note)
+                findNavController().navigate(action, bundle)
             }
             binding.rvTeacherNotes.adapter = noteAdapter
+        }
+    }
+
+    private fun resolveLoggedInTeacherAndObserve() {
+        val prefs = requireContext().getSharedPreferences("student_notes_prefs", android.content.Context.MODE_PRIVATE)
+        val role = prefs.getString("auth_role", null)
+        val username = prefs.getString("auth_username", null)
+        if (role == "teacher" && !username.isNullOrEmpty()) {
+            // Query DB for the teacher's ID based on username
+            lifecycleScope.launch(Dispatchers.IO) {
+                val db = AppDatabase.BuilderHolder.get(requireContext())
+                val teacher = db.teacherDao().login(username, "password") // Assuming default password
+                val id = teacher?.id ?: teacherId
+                withContext(Dispatchers.Main) {
+                    teacherId = id
+                    setupRecyclerView()
+                    observeNotes()
+                }
+            }
+        } else {
+            setupRecyclerView()
+            observeNotes()
         }
     }
 

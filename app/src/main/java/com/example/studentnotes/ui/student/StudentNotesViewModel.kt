@@ -14,7 +14,7 @@ class StudentNotesViewModel @Inject constructor(
     private val notesRepository: NotesRepository
 ) : ViewModel() {
 
-    fun getNotes(rollNo: String): LiveData<List<Note>> = notesRepository.getNotesByStudent(rollNo)
+    fun getNotes(studentId: Int): LiveData<List<Note>> = notesRepository.getNotesByStudent(studentId)
 
     fun addNote(note: Note) = viewModelScope.launch { notesRepository.insertNote(note) }
     fun updateNote(note: Note) = viewModelScope.launch { notesRepository.updateNote(note) }

@@ -58,6 +58,11 @@ android {
     }
 }
 
+// Ensure Kotlin and KAPT use JDK 17 (avoids KAPT crash on newer JDKs)
+kotlin {
+    jvmToolchain(17)
+}
+
 dependencies {
     // Core Android
     implementation(libs.androidx.core.ktx)

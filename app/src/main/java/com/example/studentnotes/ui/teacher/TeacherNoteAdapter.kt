@@ -18,7 +18,7 @@ class TeacherNoteAdapter(
         fun bind(note: Note) {
             binding.tvNoteTitle.text = note.title
             binding.tvNoteContent.text = note.content
-            binding.tvStudentRollNo.text = "Roll No: ${note.studentRollNo}"
+            binding.tvStudentRollNo.text = "Student ID: ${note.studentId}"
             if (note.mark != null) {
                 binding.tvNoteMark.text = "Mark: ${note.mark}"
                 binding.tvNoteMark.visibility = View.VISIBLE
@@ -32,6 +32,8 @@ class TeacherNoteAdapter(
                 Glide.with(binding.root.context)
                     .load(note.photoPath)
                     .centerCrop()
+                    .error(android.R.drawable.ic_menu_camera)
+                    .placeholder(android.R.drawable.ic_menu_camera)
                     .into(binding.ivNotePhoto)
             } else {
                 binding.ivNotePhoto.visibility = View.GONE

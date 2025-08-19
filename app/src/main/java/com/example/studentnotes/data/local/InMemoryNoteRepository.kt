@@ -13,46 +13,35 @@ import javax.inject.Singleton
 @Singleton
 class InMemoryNoteRepository @Inject constructor() : NoteRepository {
     private val notes = mutableListOf<Note>()
-    private var nextId = 1
-    private val notesLiveData = MutableLiveData<List<Note>>()
 
-    init {
-        updateLiveData()
+    override fun getNotesByStudent(studentId: Int): LiveData<List<Note>> {
+        return MutableLiveData(notes.filter { it.studentId == studentId })
     }
 
-    override fun getNotesByStudent(rollNo: String): LiveData<List<Note>> {
-        return MutableLiveData(notes.filter { it.studentRollNo == rollNo })
+    override fun getNotesByTeacher(teacherId: Int): LiveData<List<Note>> {
+        return MutableLiveData(notes.filter { it.assignedTeacherId == teacherId })
     }
 
     override fun getAllNotes(): LiveData<List<Note>> {
-        return notesLiveData
+        return MutableLiveData(notes.toList())
     }
 
     override suspend fun insertNote(note: Note) {
-        val newNote = note.copy(id = nextId++)
-        notes.add(newNote)
-        updateLiveData()
+        notes.add(note)
     }
 
     override suspend fun updateNote(note: Note) {
         val index = notes.indexOfFirst { it.id == note.id }
-        if (index >= 0) {
+        if (index != -1) {
             notes[index] = note
-            updateLiveData()
         }
     }
 
     override suspend fun deleteNote(note: Note) {
-        if (notes.remove(note)) {
-            updateLiveData()
-        }
+        notes.removeAll { it.id == note.id }
     }
 
     override suspend fun getNoteById(noteId: Int): Note? {
         return notes.find { it.id == noteId }
-    }
-
-    private fun updateLiveData() {
-        notesLiveData.postValue(notes.toList())
     }
 }

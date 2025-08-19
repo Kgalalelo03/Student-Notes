@@ -17,17 +17,20 @@ class NoteAdapter(
         fun bind(note: Note) {
             binding.tvNoteTitle.text = note.title
             binding.tvNoteContent.text = note.content
-           /* if (note.mark != null) {
-                binding.tvNoteMark.text = "Mark: ${note.mark}"
-                binding.tvNoteMark.visibility = View.VISIBLE
+            val chip = binding.chipMark
+            if (note.mark != null) {
+                chip.text = "Mark: ${note.mark}"
+                chip.visibility = View.VISIBLE
             } else {
-                binding.tvNoteMark.visibility = View.GONE
-            }*/
+                chip.visibility = View.GONE
+            }
             if (!note.photoPath.isNullOrEmpty()) {
                 binding.ivNotePhoto.visibility = View.VISIBLE
                 Glide.with(binding.root.context)
                     .load(note.photoPath)
                     .centerCrop()
+                    .error(android.R.drawable.ic_menu_camera)
+                    .placeholder(android.R.drawable.ic_menu_camera)
                     .into(binding.ivNotePhoto)
             } else {
                 binding.ivNotePhoto.visibility = View.GONE
